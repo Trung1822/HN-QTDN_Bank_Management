@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- TREE VIEW -->
+    <record id="view_fitdnu_demo_tree" model="ir.ui.view">
+        <field name="name">fitdnu.demo.tree</field>
+        <field name="model">fitdnu.demo</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="value"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- FORM VIEW -->
+    <record id="view_fitdnu_demo_form" model="ir.ui.view">
+        <field name="name">fitdnu.demo.form</field>
+        <field name="model">fitdnu.demo</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                        <field name="value"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ACTION -->
+    <record id="action_fitdnu_demo" model="ir.actions.act_window">
+        <field name="name">Demo</field>
+        <field name="res_model">fitdnu.demo</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- MENU -->
+    <menuitem id="menu_fitdnu_root" name="FITDNU"/>
+    <menuitem
+        id="menu_fitdnu_demo"
+        name="Demo"
+        parent="menu_fitdnu_root"
+        action="action_fitdnu_demo"/>
+
+</odoo>
